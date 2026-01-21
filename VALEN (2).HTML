@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Emprendimientos</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #a8edea, #d6b8f6);
+      color: #333;
+      min-height: 100vh;
+    }
+    header {
+      background: #6A5ACD;
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    header p {
+      margin: 0.5rem 0 0;
+      opacity: 0.9;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #7B68EE;
+      padding: 0.75rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: opacity 0.3s;
+    }
+    nav a:hover {
+      opacity: 0.8;
+    }
+    .container {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      text-align: center;
+      color: #483D8B;
+      margin-bottom: 2rem;
+    }
+    .emprendimientos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #6A5ACD, #7B68EE);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      color: #6A5ACD;
+      font-size: 1.3rem;
+    }
+    .card p {
+      margin: 0 0 10px;
+      color: #666;
+      line-height: 1.5;
+    }
+    .card .contacto {
+      color: #7B68EE;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .btn-agregar {
+      display: block;
+      background: #6A5ACD;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 2rem auto;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 10px rgba(106, 90, 205, 0.3);
+    }
+    .btn-agregar:hover {
+      background: #483D8B;
+      transform: scale(1.05);
+    }
+    #formulario {
+      display: none;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      max-width: 500px;
+    }
+    #formulario.show {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    #formulario h3 {
+      margin-top: 0;
+      color: #6A5ACD;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #483D8B;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid #e0e0e0;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #7B68EE;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .form-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 1.5rem;
+    }
+    .btn-submit, .btn-cancel {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn-submit {
+      background: #6A5ACD;
+      color: white;
+    }
+    .btn-submit:hover {
+      background: #483D8B;
+    }
+    .btn-cancel {
+      background: #e0e0e0;
+      color: #666;
+    }
+    .btn-cancel:hover {
+      background: #d0d0d0;
+    }
+    .mensaje {
+      text-align: center;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 1rem auto;
+      max-width: 500px;
+      font-weight: bold;
+      display: none;
+    }
+    .mensaje.exito {
+      background: #d4edda;
+      color: #155724;
+      border: 2px solid #c3e6cb;
+    }
+    .mensaje.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .no-emprendimientos {
+      text-align: center;
+      color: #666;
+      font-size: 1.1rem;
+      padding: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 Plataforma de Emprendimientos</h1>
+    <p>Registra tu proyecto y gana visibilidad en redes</p>
+  </header>
+
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#">Emprendimientos</a>
+    <a href="#">Contacto</a>
+  </nav>
+
+  <div class="container">
+    <h2>Emprendimientos Registrados</h2>
+    
+    <div id="mensaje" class="mensaje exito"></div>
+
+    <div id="emprendimientos" class="emprendimientos">
+      <div class="card">
+        <img src="https://imgs.search.brave.com/gwH_i2QebN9FgSNNyMOhtwoAdkc-HaXc8HT9dXoOs0M/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jYXRh/Y2lvbnB1YmxpY2Eu/Y28vY2RuL3Nob3Av/ZmlsZXMvcmVnaW9u/YWxlcy0wMy5qcGc_/dj0xNjg1NzM0NTg3/JndpZHRoPXt3aWR0/aH0" alt="Café Andino">
+        <h3>Café Andino</h3>
+        <p>Emprendimiento local que ofrece café orgánico de alta calidad.</p>
+        <p class="contacto">📱 @cafeandino</p>
+      </div>
+      <div class="card">
+        <img src="https://imgs.search.brave.com/yMMhSHNZst-C0bH1zIfdb6AvvEqPnMGmd-TdGMBYfgI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMucmFwcGkuY29t/LmFyL3N0b3JlX2Jh/bm5lcl9pbWFnZS9z/dG9yZV90eXBlXzE3/Mjc0NTEyMzU5MjUu/anBnP2U9d2VicCZk/PTc2N3gyNjImcT00/MA" alt="Artesanías del Mar">
+        <h3>Artesanías del Mar</h3>
+        <p>Productos hechos a mano con identidad cultural y diseños únicos.</p>
+        <p class="contacto">📱 @artesaniasdelmar</p>
+      </div>
+      <div class="card">
+        <img src="https://imgs.search.brave.com/I99YLNLwu5mxG3ipDTnAa0pL2HqOC2TQCwsjaXqThXY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cy4x/MjNyZi5jb20vNDUw/d20vam92YW5tYW5k/aWMvam92YW5tYW5k/aWMyMjAxL2pvdmFu/bWFuZGljMjIwMTAw/MzYyLzE4MTIxMDg3/Ny1pbmdlbmllcm8t/YXJyZWdsYW5kby1l/cXVpcG9zLWluZm9y/bSVDMyVBMXRpY29z/LXJvdG9zLXRhbGxl/ci1kZS1yZXBhcmFj/aSVDMyVCM24tZWxl/Y3RyJUMzJUIzbmlj/YS1jb25jZXB0by1k/ZS5qcGc_dmVyPTY" alt="Tech Joven">
+        <h3>Tech Joven</h3>
+        <p>Soluciones digitales creadas por jóvenes emprendedores.</p>
+        <p class="contacto">📱 @techjoven</p>
+      </div>
+    </div>
+
+    <button class="btn-agregar" onclick="toggleFormulario()">
+      ➕ Agregar tu emprendimiento
+    </button>
+
+    <div id="formulario">
+      <h3>✨ Registrar Nuevo Emprendimiento</h3>
+      <form id="form-emprendimiento" onsubmit="agregarEmprendimiento(event)">
+        <div class="form-group">
+          <label for="nombre">Nombre del emprendimiento *</label>
+          <input type="text" id="nombre" placeholder="Ej: Mi Negocio Digital" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="descripcion">Descripción breve *</label>
+          <textarea id="descripcion" placeholder="Describe tu emprendimiento en pocas palabras..." required></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="contacto">Red social o contacto *</label>
+          <input type="text" id="contacto" placeholder="Ej: @minegocio, facebook.com/minegocio" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="imagen">URL de imagen (opcional)</label>
+          <input type="url" id="imagen" placeholder="https://ejemplo.com/imagen.jpg">
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn-submit">✅ Registrar</button>
+          <button type="button" class="btn-cancel" onclick="toggleFormulario()">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Función para mostrar/ocultar formulario
+    function toggleFormulario() {
+      const form = document.getElementById('formulario');
+      form.classList.toggle('show');
+      
+      // Scroll suave al formulario si se está mostrando
+      if (form.classList.contains('show')) {
+        setTimeout(() => {
+          form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+      }
+    }
+
+    // Función para agregar un nuevo emprendimiento
+    function agregarEmprendimiento(event) {
+      event.preventDefault();
+
+      // Obtener valores del formulario
+      const nombre = document.getElementById('nombre').value;
+      const descripcion = document.getElementById('descripcion').value;
+      const contacto = document.getElementById('contacto').value;
+      const imagen = document.getElementById('imagen').value || 'https://imgs.search.brave.com/9QH-xL7B8HG7dI8cE_fHKLK8lJO7fBvZ8xXJc7WU9Fw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAyLzY4LzU1LzYw/LzM2MF9GXzI2ODU1/NjAxMl9jMVdCYUtG/TjVyalJ4UjJleVYz/M3puSzRxblllS1pq/bS5qcGc';
+
+      // Crear nueva tarjeta
+      const nuevaCard = document.createElement('div');
+      nuevaCard.className = 'card';
+      nuevaCard.innerHTML = `
+        <img src="${imagen}" alt="${nombre}" onerror="this.src='https://imgs.search.brave.com/9QH-xL7B8HG7dI8cE_fHKLK8lJO7fBvZ8xXJc7WU9Fw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAyLzY4LzU1LzYw/LzM2MF9GXzI2ODU1/NjAxMl9jMVdCYUtG/TjVyalJ4UjJleVYz/M3puSzRxblllS1pq/bS5qcGc'">
+        <h3>${nombre}</h3>
+        <p>${descripcion}</p>
+        <p class="contacto">📱 ${contacto}</p>
+      `;
+
+      // Agregar animación de entrada
+      nuevaCard.style.opacity = '0';
+      nuevaCard.style.transform = 'scale(0.8)';
+
+      // Insertar la nueva tarjeta al contenedor
+      const contenedor = document.getElementById('emprendimientos');
+      contenedor.appendChild(nuevaCard);
+
+      // Animar entrada
+      setTimeout(() => {
+        nuevaCard.style.transition = 'all 0.3s ease';
+        nuevaCard.style.opacity = '1';
+        nuevaCard.style.transform = 'scale(1)';
+      }, 10);
+
+      // Mostrar mensaje de éxito
+      mostrarMensaje('¡Emprendimiento registrado exitosamente! 🎉');
+
+      // Limpiar y ocultar formulario
+      document.getElementById('form-emprendimiento').reset();
+      toggleFormulario();
+
+      // Scroll suave a la nueva tarjeta
+      setTimeout(() => {
+        nuevaCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 400);
+    }
+
+    // Función para mostrar mensajes
+    function mostrarMensaje(texto) {
+      const mensaje = document.getElementById('mensaje');
+      mensaje.textContent = texto;
+      mensaje.classList.add('show');
+
+      setTimeout(() => {
+        mensaje.classList.remove('show');
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
